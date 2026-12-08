@@ -109,10 +109,10 @@
   .brand{display:flex; align-items:center; gap:11px; color:#fff; font-weight:800; font-size:1.1rem; letter-spacing:-.035em}
   .brand:hover{color:#fff}
   .mark{
-    width:38px; height:38px; border-radius:50%; overflow:hidden; flex:0 0 auto; background:#fff;
-    box-shadow:0 0 0 1px rgba(255,255,255,.18), 0 8px 22px rgba(56,189,248,.30);
+    width:46px; height:46px; border-radius:13px; overflow:hidden; flex:0 0 auto; background:#fff;
+    box-shadow:0 0 0 1px rgba(255,255,255,.20), 0 8px 22px rgba(56,189,248,.28);
   }
-  .mark img{width:100%; height:100%; object-fit:cover}
+  .mark img{width:100%; height:100%; object-fit:cover; display:block}
   .brand small{display:block; font-size:.62rem; font-weight:700; color:var(--muted); letter-spacing:.01em; margin-top:1px}
   nav.main{display:none; margin-left:auto; gap:24px; font-size:.9rem; font-weight:650}
   nav.main a{color:#c3d1e4}
@@ -404,6 +404,7 @@
   footer b{color:#d8e4f4; font-weight:700}
   footer p{margin:.32em 0}
   footer a{color:#9db2cd}
+  .foot-logo{width:200px; height:auto; border-radius:14px; margin-bottom:16px; box-shadow:0 10px 26px rgba(0,0,0,.4)}
 
   /* ---------- mobile bar ---------- */
   .mobile-bar{
@@ -453,7 +454,7 @@
 <header class="site" id="siteHeader">
   <div class="wrap hdr">
     <a class="brand" href="#top" aria-label="씨에스에어존 홈">
-      <span class="mark"><img src="images/cs-airzone-mark.png" alt="씨에스에어존 로고" width="38" height="35" loading="eager"></span>
+      <span class="mark"><img src="images/cs-airzone-logo-2022.jpg" alt="씨에스에어존 로고" width="46" height="46" loading="eager"></span>
       <span>CS에어존<small>부산 에어컨 분해세척</small></span>
     </a>
     <nav class="main" aria-label="주요 메뉴">
@@ -1021,6 +1022,7 @@
 
 <footer>
   <div class="wrap">
+    <img class="foot-logo" src="images/cs-airzone-logo-2022.jpg" alt="씨에스에어존(CS AIRZONE) 로고" width="200" height="200" loading="lazy">
     <p><b>씨에스에어존 (CS에어존)</b> · 부산 에어컨 분해세척</p>
     <p>사업자등록번호 141-56-00671 · 대표자 이정심 (작업담당: 조상균)</p>
     <p>소재지 부산광역시 부산진구 성지로 84</p>
@@ -1049,7 +1051,7 @@
     "https://csairzone.github.io/images/stand-ac-coil-clean-after.jpg",
     "https://csairzone.github.io/images/ceiling-ac-technician-work.jpg"
   ],
-  "logo": "https://csairzone.github.io/images/cs-airzone-logo.png",
+  "logo": "https://csairzone.github.io/images/cs-airzone-logo-2022.jpg",
   "employee": {"@type": "Person", "name": "조상균", "jobTitle": "작업담당"},
   "telephone": "+82-10-4340-5557",
   "email": "skcho5557@naver.com",
