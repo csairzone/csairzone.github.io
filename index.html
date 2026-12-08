@@ -419,23 +419,32 @@
 
   /* footer visitor counter */
   .visitors{
-    display:inline-flex; align-items:center; gap:9px; flex-wrap:wrap;
-    margin:16px 0 4px; padding:9px 15px 9px 13px;
-    background:linear-gradient(168deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
-    border:1px solid rgba(255,255,255,.10); border-radius:999px;
-    color:#8ea3bd; font-size:.8rem; line-height:1;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+    display:inline-flex; align-items:center; gap:18px;
+    margin:20px 0 14px; padding:16px 22px;
+    background:linear-gradient(155deg,rgba(56,189,248,.12),rgba(255,255,255,.035) 45%,rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.14); border-radius:16px;
+    box-shadow:0 16px 36px rgba(2,6,23,.5), inset 0 1px 0 rgba(255,255,255,.07);
     animation:vcIn .45s ease both;
   }
   .visitors[hidden]{display:none}
   @keyframes vcIn{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
-  .visitors svg{width:15px; height:15px; flex:0 0 auto; color:#38bdf8; opacity:.9}
-  .visitors .v-item{display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap}
-  .visitors .v-label{color:#7688a3; font-size:.73rem; letter-spacing:.02em}
-  .visitors .v-num{color:#dbe6f6; font-weight:800; font-size:.88rem; font-variant-numeric:tabular-nums; letter-spacing:.01em}
-  .visitors .v-unit{color:#8ea3bd; font-size:.72rem}
-  .visitors .v-dot{width:3px; height:3px; border-radius:50%; background:rgba(255,255,255,.2); flex:0 0 auto}
-  @media(max-width:420px){ .visitors{gap:7px; padding:8px 12px; font-size:.78rem} }
+  .visitors .v-icon{display:flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:12px; background:rgba(56,189,248,.14); border:1px solid rgba(56,189,248,.28); color:#7dd3fc; flex:0 0 auto}
+  .visitors .v-icon svg{width:20px; height:20px}
+  .visitors .v-stats{display:flex; align-items:center; gap:20px; flex-wrap:wrap}
+  .visitors .v-item{display:flex; flex-direction:column; gap:5px}
+  .visitors .v-label{color:#93a7c2; font-size:.72rem; font-weight:600; letter-spacing:.03em; line-height:1}
+  .visitors .v-num{display:flex; align-items:baseline; gap:3px; line-height:1}
+  .visitors .v-num b{color:#fff; font-size:clamp(1.3rem,4.6vw,1.72rem); font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+  .visitors .v-unit{color:#9db2cd; font-size:.78rem; font-weight:600}
+  .visitors .v-dot{width:1px; height:34px; background:rgba(255,255,255,.14); flex:0 0 auto}
+  @media(max-width:420px){
+    .visitors{gap:13px; padding:14px 16px; margin:18px 0 12px; border-radius:14px}
+    .visitors .v-icon{width:34px; height:34px; border-radius:10px}
+    .visitors .v-icon svg{width:18px; height:18px}
+    .visitors .v-stats{gap:14px}
+    .visitors .v-dot{height:30px}
+    .visitors .v-num b{font-size:1.35rem}
+  }
 
   /* ---------- mobile bar ---------- */
   .mobile-bar{
@@ -1059,10 +1068,12 @@
     <p>소재지 부산광역시 부산진구 성지로 84</p>
     <p>전화·문자 <a href="tel:010-4340-5557">010-4340-5557</a> · 이메일 <a href="mailto:skcho5557@naver.com">skcho5557@naver.com</a> · 카카오톡 <a href="https://open.kakao.com/o/sDNREu0i" target="_blank" rel="noopener">1:1 견적문의</a></p>
     <div class="visitors" id="visitorCount" hidden aria-label="홈페이지 방문자 수">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 12S5.8 5.4 12 5.4 21.6 12 21.6 12 18.2 18.6 12 18.6 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>
-      <span class="v-item" id="vcTodayItem"><span class="v-label">오늘</span><b class="v-num" id="vcToday">–</b><span class="v-unit">명</span></span>
-      <span class="v-dot" id="vcSep" aria-hidden="true"></span>
-      <span class="v-item" id="vcTotalItem"><span class="v-label">누적</span><b class="v-num" id="vcTotal">–</b><span class="v-unit">명</span></span>
+      <span class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 12S5.8 5.4 12 5.4 21.6 12 21.6 12 18.2 18.6 12 18.6 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="3.1"/></svg></span>
+      <span class="v-stats">
+        <span class="v-item" id="vcTodayItem"><span class="v-label">오늘 방문</span><span class="v-num"><b id="vcToday">–</b><span class="v-unit">명</span></span></span>
+        <span class="v-dot" id="vcSep" aria-hidden="true"></span>
+        <span class="v-item" id="vcTotalItem"><span class="v-label">누적 방문</span><span class="v-num"><b id="vcTotal">–</b><span class="v-unit">명</span></span></span>
+      </span>
     </div>
     <p style="margin-top:16px; color:#66788f">© 씨에스에어존. 부산 전 지역 출장 · 스탠드·벽걸이·투인원·천장형 에어컨 분해세척.</p>
   </div>
