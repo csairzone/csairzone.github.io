@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 
 # 검색엔진·AI 크롤러 허용
+# AI 검색엔진용 사이트 요약: https://csairzone.github.io/llms.txt
 User-agent: Yeti
 Allow: /
 
@@ -9,6 +10,12 @@ User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 User-agent: GPTBot
@@ -26,7 +33,22 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-Web
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://csairzone.github.io/sitemap.xml
