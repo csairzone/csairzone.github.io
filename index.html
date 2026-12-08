@@ -35,6 +35,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://csairzone.github.io/images/cs-airzone-logo-2022.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
@@ -415,6 +416,26 @@
   footer p{margin:.32em 0}
   footer a{color:#9db2cd}
   .foot-logo{width:200px; height:auto; border-radius:14px; margin-bottom:16px; box-shadow:0 10px 26px rgba(0,0,0,.4)}
+
+  /* footer visitor counter */
+  .visitors{
+    display:inline-flex; align-items:center; gap:9px; flex-wrap:wrap;
+    margin:16px 0 4px; padding:9px 15px 9px 13px;
+    background:linear-gradient(168deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+    border:1px solid rgba(255,255,255,.10); border-radius:999px;
+    color:#8ea3bd; font-size:.8rem; line-height:1;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+    animation:vcIn .45s ease both;
+  }
+  .visitors[hidden]{display:none}
+  @keyframes vcIn{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+  .visitors svg{width:15px; height:15px; flex:0 0 auto; color:#38bdf8; opacity:.9}
+  .visitors .v-item{display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap}
+  .visitors .v-label{color:#7688a3; font-size:.73rem; letter-spacing:.02em}
+  .visitors .v-num{color:#dbe6f6; font-weight:800; font-size:.88rem; font-variant-numeric:tabular-nums; letter-spacing:.01em}
+  .visitors .v-unit{color:#8ea3bd; font-size:.72rem}
+  .visitors .v-dot{width:3px; height:3px; border-radius:50%; background:rgba(255,255,255,.2); flex:0 0 auto}
+  @media(max-width:420px){ .visitors{gap:7px; padding:8px 12px; font-size:.78rem} }
 
   /* ---------- mobile bar ---------- */
   .mobile-bar{
@@ -1037,6 +1058,12 @@
     <p>사업자등록번호 141-56-00671 · 대표자 이정심 (작업담당: 조상균)</p>
     <p>소재지 부산광역시 부산진구 성지로 84</p>
     <p>전화·문자 <a href="tel:010-4340-5557">010-4340-5557</a> · 이메일 <a href="mailto:skcho5557@naver.com">skcho5557@naver.com</a> · 카카오톡 <a href="https://open.kakao.com/o/sDNREu0i" target="_blank" rel="noopener">1:1 견적문의</a></p>
+    <div class="visitors" id="visitorCount" hidden aria-label="홈페이지 방문자 수">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 12S5.8 5.4 12 5.4 21.6 12 21.6 12 18.2 18.6 12 18.6 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>
+      <span class="v-item" id="vcTodayItem"><span class="v-label">오늘</span><b class="v-num" id="vcToday">–</b><span class="v-unit">명</span></span>
+      <span class="v-dot" id="vcSep" aria-hidden="true"></span>
+      <span class="v-item" id="vcTotalItem"><span class="v-label">누적</span><b class="v-num" id="vcTotal">–</b><span class="v-unit">명</span></span>
+    </div>
     <p style="margin-top:16px; color:#66788f">© 씨에스에어존. 부산 전 지역 출장 · 스탠드·벽걸이·투인원·천장형 에어컨 분해세척.</p>
   </div>
 </footer>
@@ -1142,6 +1169,64 @@
     });
   },{rootMargin:"0px 0px -8% 0px", threshold:0.08});
   els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+<script>
+/* 푸터 방문자 카운터 — Abacus(abacus.jasoncameron.dev), 가입·키 발급 불필요 */
+(function(){
+  var box = document.getElementById("visitorCount");
+  if(!box || !window.fetch) return;
+  var todayItem = document.getElementById("vcTodayItem");
+  var totalItem = document.getElementById("vcTotalItem");
+  var elToday = document.getElementById("vcToday");
+  var elTotal = document.getElementById("vcTotal");
+  var sep = document.getElementById("vcSep");
+  var API = "https://abacus.jasoncameron.dev";
+  var NS = "csairzone.github.io";
+
+  function kstKey(){
+    var s = "";
+    try{
+      s = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    }catch(e){}
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(s)){
+      var d = new Date();
+      s = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    }
+    return "today-" + s.replace(/-/g,"");
+  }
+  function isCount(v){ return typeof v === "number" && isFinite(v) && v >= 0 && v % 1 === 0; }
+  function fmt(v){ try{ return v.toLocaleString("ko-KR"); }catch(e){ return String(v); } }
+  function getJSON(url){
+    return new Promise(function(resolve,reject){
+      var ctl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, 8000);
+      fetch(url, {mode:"cors", cache:"no-store", credentials:"omit", signal: ctl ? ctl.signal : undefined})
+        .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function(j){ clearTimeout(timer); resolve(j); })
+        .catch(function(e){ clearTimeout(timer); reject(e); });
+    });
+  }
+
+  /* 같은 브라우저 세션에서 새로고침할 때는 숫자만 읽어 과도한 중복 카운트를 막는다 */
+  var seen = false;
+  try{ seen = sessionStorage.getItem("csaz_visit") === "1"; }catch(e){}
+  var mode = seen ? "get" : "hit";
+
+  var pToday = getJSON(API + "/" + mode + "/" + NS + "/" + kstKey()).catch(function(){ return null; });
+  var pTotal = getJSON(API + "/" + mode + "/" + NS + "/visits").catch(function(){ return null; });
+
+  Promise.all([pToday, pTotal]).then(function(res){
+    var today = res[0] && isCount(res[0].value) ? res[0].value : null;
+    var total = res[1] && isCount(res[1].value) ? res[1].value : null;
+    if(today === null && total === null) return;   /* 실패하면 아무것도 표시하지 않는다 */
+    if(mode === "hit"){ try{ sessionStorage.setItem("csaz_visit","1"); }catch(e){} }
+    if(today === null){ todayItem.style.display = "none"; } else { elToday.textContent = fmt(today); }
+    if(total === null){ totalItem.style.display = "none"; } else { elTotal.textContent = fmt(total); }
+    if(sep) sep.style.display = (today !== null && total !== null) ? "" : "none";
+    box.hidden = false;
+  });
 })();
 </script>
 </body>
