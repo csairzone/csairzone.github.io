@@ -205,7 +205,6 @@
   .bento{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
   @media(min-width:900px){
     .bento{grid-template-columns:repeat(4,1fr)}
-    .bento .bt-photo{grid-column:span 2; grid-row:span 2}
   }
   .facts-c{display:contents}
   .bt{
@@ -221,9 +220,11 @@
   .bt dt{font-size:.74rem; font-weight:800; color:#7dd3fc; letter-spacing:.08em}
   .bt dd{margin:9px 0 0; font-size:1.16rem; font-weight:800; letter-spacing:-.03em; line-height:1.35}
   .bt dd small{display:block; margin-top:5px; font-size:.79rem; font-weight:600; color:var(--muted); letter-spacing:-.01em}
-  .bt-photo{padding:0; grid-column:1/-1}
-  @media(min-width:900px){.bt-photo{grid-column:span 2; grid-row:span 2}}
-  .bt-photo img{width:100%; height:100%; object-fit:cover; min-height:230px}
+  .bt-photo{padding:0; grid-column:1/-1; aspect-ratio:16/10; min-height:0}
+  .bt-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  @media(min-width:900px){
+    .bento .bt-photo{grid-column:span 2; grid-row:span 2; aspect-ratio:auto; min-height:420px}
+  }
   .bt-photo figcaption{
     position:absolute; left:0; right:0; bottom:0; padding:40px 18px 15px;
     font-size:.8rem; font-weight:650; color:#e3ecf8;
