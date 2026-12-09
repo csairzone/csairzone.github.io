@@ -551,6 +551,66 @@
   .mobile-bar a.kakao{background:var(--kakao); color:#1d1a00; border-color:transparent}
   @media(min-width:920px){.mobile-bar{display:none} body{padding-bottom:0}}
 
+  /* ---------- 숨고 고객 후기 ---------- */
+  .rv-sum{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0 0 18px}
+  @media(min-width:760px){.rv-sum{grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}}
+  .rv-m{
+    position:relative; padding:18px 18px 16px; border-radius:16px; overflow:hidden;
+    border:1px solid var(--line); background:var(--glass);
+  }
+  .rv-m::after{
+    content:""; position:absolute; left:0; right:0; top:0; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(56,189,248,.5),transparent); opacity:.5;
+  }
+  .rv-m--honor{
+    border-color:rgba(251,191,36,.30);
+    background:linear-gradient(135deg,rgba(251,191,36,.14),rgba(56,189,248,.05));
+  }
+  .rv-m--honor::after{background:linear-gradient(90deg,transparent,rgba(251,191,36,.6),transparent); opacity:.7}
+  .rv-l{display:block; font-size:.74rem; font-weight:800; letter-spacing:.06em; color:#8fb6d8}
+  .rv-m--honor .rv-l{color:#f3cf7d}
+  .rv-v{
+    display:flex; align-items:baseline; flex-wrap:wrap; gap:7px; margin:7px 0 0;
+    font-size:1.58rem; font-weight:850; line-height:1.15; letter-spacing:-.035em; color:#fff;
+    font-variant-numeric:tabular-nums;
+  }
+  .rv-v--t{font-size:1.14rem; letter-spacing:-.02em}
+  .rv-u{font-size:.78rem; font-weight:750; color:var(--muted); letter-spacing:0}
+  .rv-u--b{display:block; margin-top:4px; font-size:.76rem; font-weight:700; color:#c9b483; letter-spacing:0}
+  .rv-stars{font-size:.72rem; letter-spacing:.08em; color:#fbbf24; white-space:nowrap}
+
+  .rv-grid{display:grid; gap:14px; margin-bottom:22px}
+  @media(min-width:860px){.rv-grid{grid-template-columns:1fr 1fr; gap:16px}}
+  .rv-card{
+    position:relative; display:flex; flex-direction:column; gap:13px; margin:0;
+    padding:24px 22px; border-radius:var(--radius); overflow:hidden;
+    border:1px solid var(--line); background:var(--glass);
+    transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .rv-card:hover{transform:translateY(-3px); border-color:rgba(56,189,248,.30); box-shadow:0 18px 42px rgba(2,8,23,.5)}
+  .rv-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .rv-ava{
+    width:38px; height:38px; flex:0 0 auto; border-radius:50%; display:grid; place-items:center;
+    font-size:.92rem; font-weight:850; color:#0a1b2a;
+    background:linear-gradient(135deg,#d8ecff,#8cd3ff); box-shadow:0 6px 16px rgba(56,189,248,.22);
+  }
+  .rv-who{min-width:0; margin-right:auto}
+  .rv-who b{display:block; font-size:.95rem; font-weight:800; color:#fff; letter-spacing:-.02em}
+  .rv-who small{display:block; margin-top:1px; font-size:.74rem; font-weight:600; color:var(--dim)}
+  .rv-rate{
+    display:inline-flex; align-items:center; gap:6px; flex:0 0 auto;
+    padding:5px 10px; border-radius:999px; border:1px solid rgba(251,191,36,.28);
+    background:rgba(251,191,36,.10); font-size:.78rem; font-weight:800; color:#fde68a;
+    font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+  .rv-model{margin:0; font-size:.8rem; font-weight:700; line-height:1.6; color:#9fb6cf}
+  .rv-quote{
+    margin:0; padding-top:13px; border-top:1px solid var(--line);
+    font-size:.95rem; line-height:1.85; letter-spacing:-.015em; color:#c6d4e6;
+  }
+  .rv-more{display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center}
+  .rv-more p{margin:0; font-size:.82rem; line-height:1.7; color:var(--dim)}
+
   /* ---------- reveal ---------- */
   .js .reveal{opacity:0; transform:translateY(16px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1)}
   .js .reveal.in{opacity:1; transform:none}
@@ -565,6 +625,11 @@
     .bt dd a{font-size:1rem}
     .trust span{font-size:.78rem; padding:6px 11px}
     .card,.step,.plan{padding:22px 18px}
+    .rv-card{padding:22px 18px}
+    .rv-m{padding:16px 15px 14px}
+    .rv-v{font-size:1.42rem}
+    .rv-v--t{font-size:1.08rem}
+    .rv-quote{font-size:.93rem; line-height:1.8}
     .sec-head{margin-bottom:26px}
     .thumb-note{display:none}
   }
@@ -1068,6 +1133,59 @@
             <a class="btn btn--ghost" href="https://youtube.com/shorts/-K3qN6IxRew" target="_blank" rel="noopener noreferrer">쇼츠 영상 보기</a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt" id="reviews">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">숨고 실제 고객 후기</span>
+        <h2>숨고 후기 227건 · 평균 별점 5.0</h2>
+        <p>숨고에서 실제로 작업을 마친 고객님이 남긴 후기입니다. 결제까지 끝난 작업에 달린 평가라, 작업 방식과 결과가 가장 솔직하게 남아 있습니다.</p>
+      </div>
+      <div class="rv-sum reveal">
+        <div class="rv-m">
+          <span class="rv-l">숨고 별점</span>
+          <b class="rv-v">5.0<span class="rv-stars" aria-hidden="true">★★★★★</span></b>
+        </div>
+        <div class="rv-m">
+          <span class="rv-l">리뷰</span>
+          <b class="rv-v">227<span class="rv-u">건</span></b>
+        </div>
+        <div class="rv-m">
+          <span class="rv-l">고용</span>
+          <b class="rv-v">542<span class="rv-u">회</span></b>
+        </div>
+        <div class="rv-m rv-m--honor">
+          <span class="rv-l">활동 등급</span>
+          <b class="rv-v rv-v--t">상위 1%</b>
+          <span class="rv-u rv-u--b">우수활동 고수</span>
+        </div>
+      </div>
+      <div class="rv-grid">
+        <figure class="rv-card reveal">
+          <div class="rv-top">
+            <span class="rv-ava" aria-hidden="true">박</span>
+            <div class="rv-who"><b>박** 님</b><small>2달 전</small></div>
+            <span class="rv-rate" aria-label="별점 5.0점"><span class="rv-stars" aria-hidden="true">★★★★★</span> 5.0</span>
+          </div>
+          <p class="rv-model">2 in 1 (스탠드 + 벽걸이) · 삼성 · 30평형대</p>
+          <blockquote class="rv-quote">묵은 곰팡이, 먼지 에어컨에서 싹 사라져 속이 후련하네요. 작업 속도도 빠르시고 뒷정리도 말끔히 해주시고 에어컨 관리법도 알려주시네요. 가격대비 만족합니다.</blockquote>
+        </figure>
+        <figure class="rv-card reveal">
+          <div class="rv-top">
+            <span class="rv-ava" aria-hidden="true">나</span>
+            <div class="rv-who"><b>나** 님</b><small>3달 전</small></div>
+            <span class="rv-rate" aria-label="별점 5.0점"><span class="rv-stars" aria-hidden="true">★★★★★</span> 5.0</span>
+          </div>
+          <p class="rv-model">2 in 1 (스탠드 + 벽걸이) · 삼성 · 20평형대</p>
+          <blockquote class="rv-quote">재작년에 맡겼던 업체보다 저렴하고 훨씬 깨끗하게 청소 잘 됐어요 에어컨 앞판도 청소해주셔서 진짜 깨끗해졌어요 지인도 소개해주려고요 다음에도 예약할게요~</blockquote>
+        </figure>
+      </div>
+      <div class="rv-more reveal">
+        <a class="btn btn--call" href="https://soomgo.com/profile/users/5104924" target="_blank" rel="noopener noreferrer">더 많은 후기 보기</a>
+        <p>버튼을 누르면 숨고의 씨에스에어존 고수 프로필로 이동합니다. 전체 227건의 후기와 작업 내역을 보실 수 있습니다.</p>
       </div>
     </div>
   </section>
