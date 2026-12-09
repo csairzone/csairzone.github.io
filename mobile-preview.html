@@ -21,7 +21,8 @@
       var d = f.contentDocument, w = f.contentWindow;
       var el = to === 'footer' ? d.querySelector('footer') : (d.getElementById(to) || d.querySelector('footer'));
       if (!el) return;
-      var y = el.getBoundingClientRect().top + w.scrollY - 10;
+      var off = parseInt(q.get('off') || '10', 10);
+      var y = el.getBoundingClientRect().top + w.scrollY - off;
       w.scrollTo(0, y);
     } catch (e) {}
   }
