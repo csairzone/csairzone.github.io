@@ -37,7 +37,6 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://csairzone.github.io/images/cs-airzone-logo-2022.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
@@ -502,37 +501,6 @@
   footer p{margin:.32em 0}
   footer a{color:#9db2cd}
   .foot-logo{width:200px; height:auto; border-radius:14px; margin-bottom:16px; box-shadow:0 10px 26px rgba(0,0,0,.4)}
-
-  /* footer visitor counter */
-  .visitors{
-    display:inline-flex; align-items:center; gap:20px;
-    margin:22px 0 16px; padding:18px 26px;
-    background:linear-gradient(155deg,rgba(56,189,248,.14),rgba(255,255,255,.04) 45%,rgba(255,255,255,.02));
-    border:1px solid rgba(255,255,255,.16); border-radius:18px;
-    box-shadow:0 18px 40px rgba(2,6,23,.5), inset 0 1px 0 rgba(255,255,255,.08);
-    animation:vcIn .45s ease both;
-  }
-  .visitors[hidden]{display:none}
-  @keyframes vcIn{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
-  .visitors .v-icon{display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:14px; background:rgba(56,189,248,.16); border:1px solid rgba(56,189,248,.32); color:#7dd3fc; flex:0 0 auto}
-  .visitors .v-icon svg{width:23px; height:23px}
-  .visitors .v-stats{display:flex; align-items:center; gap:24px; flex-wrap:wrap}
-  .visitors .v-item{display:flex; flex-direction:column; gap:6px}
-  .visitors .v-label{color:#a3b6cf; font-size:.78rem; font-weight:600; letter-spacing:.03em; line-height:1}
-  .visitors .v-num{display:flex; align-items:baseline; gap:4px; line-height:1}
-  .visitors .v-num b{color:#fff; font-size:clamp(1.7rem,5vw,2.15rem); font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
-  .visitors .v-unit{color:#b6c7dd; font-size:.86rem; font-weight:600}
-  .visitors .v-dot{width:1px; height:42px; background:rgba(255,255,255,.16); flex:0 0 auto}
-  @media(max-width:420px){
-    .visitors{gap:13px; padding:15px 16px; margin:20px 0 14px; border-radius:14px}
-    .visitors .v-icon{width:36px; height:36px; border-radius:11px}
-    .visitors .v-icon svg{width:19px; height:19px}
-    .visitors .v-stats{gap:16px}
-    .visitors .v-label{font-size:.72rem}
-    .visitors .v-num b{font-size:1.55rem}
-    .visitors .v-unit{font-size:.78rem}
-    .visitors .v-dot{height:32px}
-  }
 
   /* ---------- mobile bar ---------- */
   .mobile-bar{
@@ -1363,14 +1331,6 @@
       <a href="https://csairzone.github.io/llms.txt">AI 검색용 정보</a>
     </p>
     <p style="color:#8fa3bb">숨고 상위 1% 고수 선정 · 하청 없는 직접 책임 작업 · 부산 15개 구·기장군 출장</p>
-    <div class="visitors" id="visitorCount" hidden aria-label="홈페이지 방문자 수">
-      <span class="v-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 12S5.8 5.4 12 5.4 21.6 12 21.6 12 18.2 18.6 12 18.6 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="3.1"/></svg></span>
-      <span class="v-stats">
-        <span class="v-item" id="vcTodayItem"><span class="v-label">오늘 방문</span><span class="v-num"><b id="vcToday">–</b><span class="v-unit">명</span></span></span>
-        <span class="v-dot" id="vcSep" aria-hidden="true"></span>
-        <span class="v-item" id="vcTotalItem"><span class="v-label">누적 방문</span><span class="v-num"><b id="vcTotal">–</b><span class="v-unit">명</span></span></span>
-      </span>
-    </div>
     <p style="margin-top:16px; color:#66788f">© 씨에스에어존. 부산 전 지역 출장 · 스탠드·벽걸이·투인원·천장형 에어컨 분해 청소.</p>
   </div>
 </footer>
@@ -1508,64 +1468,6 @@
     });
   },{rootMargin:"0px 0px -8% 0px", threshold:0.08});
   els.forEach(function(el){ io.observe(el); });
-})();
-</script>
-
-<script>
-/* 푸터 방문자 카운터 — Abacus(abacus.jasoncameron.dev), 가입·키 발급 불필요 */
-(function(){
-  var box = document.getElementById("visitorCount");
-  if(!box || !window.fetch) return;
-  var todayItem = document.getElementById("vcTodayItem");
-  var totalItem = document.getElementById("vcTotalItem");
-  var elToday = document.getElementById("vcToday");
-  var elTotal = document.getElementById("vcTotal");
-  var sep = document.getElementById("vcSep");
-  var API = "https://abacus.jasoncameron.dev";
-  var NS = "csairzone.github.io";
-
-  function kstKey(){
-    var s = "";
-    try{
-      s = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-    }catch(e){}
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(s)){
-      var d = new Date();
-      s = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
-    }
-    return "today-" + s.replace(/-/g,"");
-  }
-  function isCount(v){ return typeof v === "number" && isFinite(v) && v >= 0 && v % 1 === 0; }
-  function fmt(v){ try{ return v.toLocaleString("ko-KR"); }catch(e){ return String(v); } }
-  function getJSON(url){
-    return new Promise(function(resolve,reject){
-      var ctl = ("AbortController" in window) ? new AbortController() : null;
-      var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, 8000);
-      fetch(url, {mode:"cors", cache:"no-store", credentials:"omit", signal: ctl ? ctl.signal : undefined})
-        .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function(j){ clearTimeout(timer); resolve(j); })
-        .catch(function(e){ clearTimeout(timer); reject(e); });
-    });
-  }
-
-  /* 같은 브라우저 세션에서 새로고침할 때는 숫자만 읽어 과도한 중복 카운트를 막는다 */
-  var seen = false;
-  try{ seen = sessionStorage.getItem("csaz_visit") === "1"; }catch(e){}
-  var mode = seen ? "get" : "hit";
-
-  var pToday = getJSON(API + "/" + mode + "/" + NS + "/" + kstKey()).catch(function(){ return null; });
-  var pTotal = getJSON(API + "/" + mode + "/" + NS + "/visits").catch(function(){ return null; });
-
-  Promise.all([pToday, pTotal]).then(function(res){
-    var today = res[0] && isCount(res[0].value) ? res[0].value : null;
-    var total = res[1] && isCount(res[1].value) ? res[1].value : null;
-    if(today === null && total === null) return;   /* 실패하면 아무것도 표시하지 않는다 */
-    if(mode === "hit"){ try{ sessionStorage.setItem("csaz_visit","1"); }catch(e){} }
-    if(today === null){ todayItem.style.display = "none"; } else { elToday.textContent = fmt(today); }
-    if(total === null){ totalItem.style.display = "none"; } else { elTotal.textContent = fmt(total); }
-    if(sep) sep.style.display = (today !== null && total !== null) ? "" : "none";
-    box.hidden = false;
-  });
 })();
 </script>
 </body>
